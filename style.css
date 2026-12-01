@@ -79,6 +79,7 @@ img {
     font-size: 15px;
     transition: color 0.3s ease, background-color 0.3s ease;
     display: inline-block;
+    padding: 4px 0;
 }
 
 .list-pages li a:hover,
@@ -102,7 +103,19 @@ img {
     z-index: 1100;
 }
 
+/* Курсор доошлуулж орох завсрыг таслахгүйн тулд дээд хэсэгт далд гүүр үүсгэнэ */
+.sub::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: transparent;
+}
+
 .list-pages li:hover > .sub,
+.list-pages li:focus-within > .sub,
 .list-pages li.open > .sub {
     display: block;
 }
