@@ -12,8 +12,13 @@
     <a href="index.html" class="site-logo"><img src="logo-v2.png" alt="Logo"> CINEMANIA</a>
     <ul class="list-pages">
         <li><a href="index.html">Нүүр</a></li>
-        <li><a href="movies.html">Кино</a></li>
-        <li><a href="series.html" class="active">Сериал</a></li>
+        <li class="has-sub">
+            <a href="movies.html"id="kino-menu"> Кино</a>
+            <ul class="sub">
+                <li><a href="movies.html">Кино сан</a></li>
+                <li><a href="series.html" class = "active">Сериалууд</a></li>
+            </ul>
+        </li>
         <li><a href="trailers.html">Трейлер</a></li>
         <li><a href="top-rated.html">Топ 10</a></li>
         <li><a href="actors.html">Жүжигчид</a></li>
@@ -146,7 +151,23 @@ window.changeServer = function(serverType) {
     seriesPlayer.src = url;
 };
 
-window.onload = function() { changeServer('vidlink'); };
+window.onload = function() { changeServer('vidlink'); }; const kinoMenu = document.getElementById('kino-menu');
+    const parentLi = kinoMenu ? kinoMenu.parentElement : null;
+
+    if (kinoMenu && parentLi) {
+        kinoMenu.addEventListener('click', (e) => {
+            if (window.matchMedia('(hover: none)').matches || window.innerWidth <= 992) {
+                e.preventDefault();
+                parentLi.classList.toggle('open');
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!parentLi.contains(e.target)) {
+                parentLi.classList.remove('open');
+            }
+        });
+    }
 playBtn.addEventListener('click', function() { changeServer(currentServer); });
 </script>
 </body>

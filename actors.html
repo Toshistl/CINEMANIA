@@ -12,8 +12,13 @@
     <a href="index.html" class="site-logo"><img src="logo-v2.png" alt="Logo"> CINEMANIA</a>
     <ul class="list-pages">
         <li><a href="index.html">Нүүр</a></li>
-        <li><a href="movies.html">Кино</a></li>
-        <li><a href="series.html">Сериал</a></li>
+        <li class="has-sub">
+            <a href="movies.html"id="kino-menu"> Кино</a>
+            <ul class="sub">
+                <li><a href="movies.html">Кино сан</a></li>
+                <li><a href="series.html">Сериалууд</a></li>
+            </ul>
+        </li>
         <li><a href="trailers.html">Трейлер</a></li>
         <li><a href="top-rated.html">Топ 10</a></li>
         <li><a href="actors.html" class="active">Жүжигчид</a></li>
@@ -196,6 +201,25 @@
 <footer class="Footer" style="text-align: center; margin-top: 40px; padding: 20px; background: #1f1f1f; border-top: 1px solid #333; color: #888;">
     <p>Cinemania © 2026.  </p>
 </footer>
-<script>document.getElementById('date-display').innerText = new Date().getFullYear() + "." + (new Date().getMonth() + 1) + "." + new Date().getDate();</script>
+<script>
+document.getElementById('date-display').innerText = new Date().getFullYear() + "." + (new Date().getMonth() + 1) + "." + new Date().getDate();
+    const kinoMenu = document.getElementById('kino-menu');
+    const parentLi = kinoMenu ? kinoMenu.parentElement : null;
+
+    if (kinoMenu && parentLi) {
+        kinoMenu.addEventListener('click', (e) => {
+            if (window.matchMedia('(hover: none)').matches || window.innerWidth <= 992) {
+                e.preventDefault();
+                parentLi.classList.toggle('open');
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!parentLi.contains(e.target)) {
+                parentLi.classList.remove('open');
+            }
+        });
+    }
+</script>
 </body>
 </html>

@@ -13,8 +13,13 @@
     <a href="index.html" class="site-logo"><img src="logo-v2.png" alt="Logo"> CINEMANIA</a>
     <ul class="list-pages">
         <li><a href="index.html" class="active">Нүүр</a></li>
-        <li><a href="movies.html">Кино</a></li>
-        <li><a href="series.html">Сериал</a></li>
+        <li class="has-sub">
+            <a href="movies.html"id="kino-menu"> Кино</a>
+            <ul class="sub">
+                <li><a href="movies.html">Кино сан</a></li>
+                <li><a href="series.html">Сериалууд</a></li>
+            </ul>
+        </li>
         <li><a href="trailers.html">Трейлер</a></li>
         <li><a href="top-rated.html">Топ 10</a></li>
         <li><a href="actors.html">Жүжигчид</a></li>
@@ -29,12 +34,12 @@
 </nav>
 
 <div class="container">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+    <div class="page-header-flex">
         <h2 class="Title" style="color: #06b6d4; margin: 0;"></h2>
         
-        <form action="search.html" method="GET" style="display: flex; gap: 8px;">
-            <input type="text" name="q" placeholder="Кино, сериал хайх..." style="padding: 8px 14px; background: #222630; border: 1px solid #444; color: #fff; border-radius: 4px; outline: none; font-size: 14px; min-width: 200px;">
-            <button type="submit" class="btn" style="padding: 8px 16px; cursor: pointer;">Хайх</button>
+        <form action="search.html" method="GET" class="top-search-form">
+            <input type="text" name="q" placeholder="Кино, сериал хайх...">
+            <button type="submit" class="btn">Хайх</button>
         </form>
     </div>
 
@@ -49,7 +54,7 @@
         <div class="slide" style="background-image: url('https://image.tmdb.org/t/p/original/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg');">
             <div class="slide-content">
                 <h2>Avatar: The Way of Water</h2>
-                <p>Жэйк Слли Пандора саран дээр шинээр олж авсан гэр бүлийн хамт амьдарна. Гэтэл хуучин аюул эргэн ирж, өмнө нь эхлүүлсэн зүйлээ дуусгахаар гарч ирэх болно...</p>
+                <p>Жэйк Салли Пандора саран дээр шинээр олж авсан гэр бүлийн хамт амьдарна. Гэтэл хуучин аюул эргэн ирж, өмнө нь эхлүүлсэн зүйлээ дуусгахаар гарч ирэх болно...</p>
                 <a href="movie-avatar2.html" class="btn">Дэлгэрэнгүй</a>
             </div>
         </div>
@@ -106,19 +111,19 @@
     <h2 class="Title">Онцлох кинонууд</h2>
     <div class="movie-net">
         <div class="movie-card">
-            <img src="https://m.media-amazon.com/images/I/71Lvqoov42L._AC_SY879_.jpg" alt="Avatar">
+            <img src="https://m.media-amazon.com/images/I/71Lvqoov42L._AC_SY879_.jpg" alt="Avatar" loading="lazy" decoding="async">
             <h3 class="movie-title">Avatar: The Way of Water</h3>
             <p class="movie-news">Адал явдалт, Зөгнөлт | 2022</p>
             <a href="movie-avatar2.html" class="btn">Дэлгэрэнгүй</a>
         </div>
         <div class="movie-card">
-            <img src="https://m.media-amazon.com/images/I/71xDtUSyAKL._AC_SY879_.jpg" alt="Oppenheimer">
+            <img src="https://m.media-amazon.com/images/I/71xDtUSyAKL._AC_SY879_.jpg" alt="Oppenheimer" loading="lazy" decoding="async">
             <h3 class="movie-title">Oppenheimer</h3>
             <p class="movie-news">Намтар, Драма | 2023</p>
             <a href="movie-oppenheimer.html" class="btn">Дэлгэрэнгүй</a>
         </div>
         <div class="movie-card">
-            <img src="https://m.media-amazon.com/images/I/71JC2qvPx5L._AC_SY879_.jpg" alt="Interstellar">
+            <img src="https://m.media-amazon.com/images/I/71JC2qvPx5L._AC_SY879_.jpg" alt="Interstellar" loading="lazy" decoding="async">
             <h3 class="movie-title">Interstellar</h3>
             <p class="movie-news">Сансар, Зөгнөлт | 2014</p>
             <a href="movie-interstellar.html" class="btn">Дэлгэрэнгүй</a>
@@ -153,6 +158,24 @@
                 <a href="login.html" onclick="localStorage.removeItem('cinemania_logged_in');" class="btn" style="padding: 5px 12px; font-size: 13px; background: #d9534f; color: #fff; border-radius: 4px; text-decoration: none;">Гарах</a>
             </div>
         `;
+    }
+
+    const kinoMenu = document.getElementById('kino-menu');
+    const parentLi = kinoMenu ? kinoMenu.parentElement : null;
+
+    if (kinoMenu && parentLi) {
+        kinoMenu.addEventListener('click', (e) => {
+            if (window.matchMedia('(hover: none)').matches || window.innerWidth <= 992) {
+                e.preventDefault();
+                parentLi.classList.toggle('open');
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!parentLi.contains(e.target)) {
+                parentLi.classList.remove('open');
+            }
+        });
     }
 
     let slideIndex = 0;
